@@ -15,7 +15,7 @@ A single-page personal portfolio built for Week 1 of the SkillMe Full Stack Web 
 ├── index.html
 ├── style.css
 ├── images/
-│   └── profile.svg
+│   └── profile.jpg
 └── README.md
 ```
 
