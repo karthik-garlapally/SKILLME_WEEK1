@@ -9,6 +9,7 @@
   <script src="script.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary Navigation">
       <a class="brand" href="#about">Karthik Garlapally</a>
@@ -41,7 +42,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="about" class="section about-section">
       <figure class="profile-figure">
         <img
@@ -94,23 +95,71 @@
     <section id="contact" class="section contact-section">
       <header class="section-header">
         <h2>Contact</h2>
-        <p>Want to collaborate or connect? Reach out anytime.</p>
+        <p>Want to collaborate or connect? Send a message or reach out directly.</p>
       </header>
 
-      <ul class="contact-list">
-        <li>
-          <strong>Email:</strong>
-          <a href="mailto:karthik7.garlapally@gmail.com">karthik7.garlapally@gmail.com</a>
-        </li>
-        <li>
-          <strong>GitHub:</strong>
-          <a href="https://github.com/karthik-garlapally" target="_blank" rel="noopener noreferrer">github.com/karthik-garlapally</a>
-        </li>
-        <li>
-          <strong>LinkedIn:</strong>
-          <a href="https://www.linkedin.com/in/karthik-garlapally-79a68831b" target="_blank" rel="noopener noreferrer">linkedin.com/in/karthik-garlapally-79a68831b</a>
-        </li>
-      </ul>
+      <div class="contact-layout">
+        <form id="contact-form" class="contact-form" novalidate>
+          <div class="form-group">
+            <label for="contact-name">Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Your full name"
+              aria-describedby="name-error"
+              required
+            />
+            <span id="name-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-email">Email</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              aria-describedby="email-error"
+              required
+            />
+            <span id="email-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="contact-message">Message</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              placeholder="Write your message (at least 20 characters)..."
+              aria-describedby="message-error"
+              required
+            ></textarea>
+            <span id="message-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="cta-button submit-btn">Send Message</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <ul class="contact-list">
+          <li>
+            <strong>Email:</strong>
+            <a href="mailto:karthik7.garlapally@gmail.com">karthik7.garlapally@gmail.com</a>
+          </li>
+          <li>
+            <strong>GitHub:</strong>
+            <a href="https://github.com/karthik-garlapally" target="_blank" rel="noopener noreferrer">github.com/karthik-garlapally</a>
+          </li>
+          <li>
+            <strong>LinkedIn:</strong>
+            <a href="https://www.linkedin.com/in/karthik-garlapally-79a68831b" target="_blank" rel="noopener noreferrer">linkedin.com/in/karthik-garlapally-79a68831b</a>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
 

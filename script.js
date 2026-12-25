@@ -42,6 +42,14 @@ const themeToggle = document.getElementById("theme-toggle");
 const reposContainer = document.getElementById("repos-container");
 const reposStatus = document.getElementById("repos-status");
 const languageFilter = document.getElementById("language-filter");
+const contactForm = document.getElementById("contact-form");
+const nameInput = document.getElementById("contact-name");
+const emailInput = document.getElementById("contact-email");
+const messageInput = document.getElementById("contact-message");
+const nameError = document.getElementById("name-error");
+const emailError = document.getElementById("email-error");
+const messageError = document.getElementById("message-error");
+const formStatus = document.getElementById("form-status");
 
 let allRepos = [];
 
@@ -342,6 +350,101 @@ filterButtons.forEach((button) => {
     filterProjects(category);
   });
 });
+
+/**
+ * Set or clear a validation error message for a form field.
+ */
+function setFieldError(input, errorEl, message) {
+  if (!input || !errorEl) return;
+
+  errorEl.textContent = message;
+  if (message) {
+    input.setAttribute("aria-invalid", "true");
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+}
+
+/**
+ * Validate contact form fields and show specific inline errors.
+ */
+function handleContactSubmit(event) {
+  event.preventDefault();
+  if (!contactForm || !nameInput || !emailInput || !messageInput) return;
+
+  const nameValue = nameInput.value.trim();
+  const emailValue = emailInput.value.trim();
+  const messageValue = messageInput.value.trim();
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  let firstInvalidField = null;
+
+  if (!nameValue) {
+    setFieldError(nameInput, nameError, "Please enter your name.");
+    firstInvalidField = firstInvalidField || nameInput;
+  } else {
+    setFieldError(nameInput, nameError, "");
+  }
+
+  if (!emailValue) {
+    setFieldError(emailInput, emailError, "Please enter your email address.");
+    firstInvalidField = firstInvalidField || emailInput;
+  } else if (!emailPattern.test(emailValue)) {
+    setFieldError(
+      emailInput,
+      emailError,
+      "Please enter a valid email address (e.g., name@example.com)."
+    );
+    firstInvalidField = firstInvalidField || emailInput;
+  } else {
+    setFieldError(emailInput, emailError, "");
+  }
+
+  if (messageValue.length < 20) {
+    setFieldError(
+      messageInput,
+      messageError,
+      `Message must be at least 20 characters (currently ${messageValue.length}).`
+    );
+    firstInvalidField = firstInvalidField || messageInput;
+  } else {
+    setFieldError(messageInput, messageError, "");
+  }
+
+  if (firstInvalidField) {
+    if (formStatus) {
+      formStatus.textContent = "Please fix the highlighted fields above.";
+      formStatus.className = "form-status error";
+    }
+    firstInvalidField.focus();
+    return;
+  }
+
+  if (formStatus) {
+    formStatus.textContent = `Thank you, ${nameValue}! Your message has been received.`;
+    formStatus.className = "form-status success";
+  }
+  contactForm.reset();
+}
+
+if (contactForm) {
+  contactForm.addEventListener("submit", handleContactSubmit);
+
+  [
+    [nameInput, nameError],
+    [emailInput, emailError],
+    [messageInput, messageError]
+  ].forEach(([input, errorEl]) => {
+    if (!input) return;
+    input.addEventListener("input", () => {
+      setFieldError(input, errorEl, "");
+      if (formStatus) {
+        formStatus.textContent = "";
+        formStatus.className = "form-status";
+      }
+    });
+  });
+}
 
 loadSavedTheme();
 renderProjects(projects);
