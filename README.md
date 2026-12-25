@@ -1,13 +1,13 @@
-# Personal Portfolio — Week 2 (Responsive Layout & Dynamic Projects)
+# Personal Portfolio — Week 3 (Live GitHub Repos & Dark Mode)
 
-A responsive, interactive personal portfolio built for the SkillMe Full Stack Web Development Internship (Week 2).
+A responsive, interactive personal portfolio built for the SkillMe Full Stack Web Development Internship (Week 3).
 
 ## Features
-- **Mobile-First Responsive Layout**: Adapts cleanly from `375px` mobile screens to tablet (`768px`) and desktop (`1024px+`) without horizontal overflow.
-- **Hamburger Mobile Navigation**: Accessible toggle button on mobile viewports that opens/closes the menu and auto-closes when selecting a section link or pressing `Escape`.
-- **Dynamic Project Cards**: Projects are stored in a JavaScript array (`projects`) and rendered dynamically via `renderProjects()`.
-- **Category Filtering**: Interactive filter buttons (`All`, `HTML/CSS`, `JavaScript`) powered by `filterProjects()` and `setActiveFilter()`.
-- **Semantic HTML5 & CSS Variables**: Preserves Week 1's clean semantic structure and `:root` design tokens.
+- **Live GitHub Repositories**: Fetches public repositories from the GitHub REST API (`https://api.github.com/users/karthik-garlapally/repos`) using `fetch` and `async/await`, sorted by stars and last updated date.
+- **Loading & Error States**: Displays a `Loading...` status while fetching and a friendly error banner if the request fails.
+- **Language Filter (Stretch Goal)**: Dynamically populates a language dropdown from the fetched repositories.
+- **Dark Mode with Persistence**: Theme toggle button swaps `.dark` on `<body>` to override `:root` CSS variables and persists the user's choice (`dark` / `light`) in `localStorage`.
+- **Responsive Layout & Dynamic Projects**: Mobile-first design with hamburger menu and filterable featured project cards.
 
 ## Project Structure
 ```text

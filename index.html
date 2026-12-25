@@ -26,8 +26,18 @@
       <ul id="primary-nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
+        <li><a href="#github-repos">GitHub Repos</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Toggle dark mode"
+        aria-pressed="false"
+      >
+        🌙 Dark
+      </button>
     </nav>
   </header>
 
@@ -61,6 +71,24 @@
       </div>
 
       <section id="projects-container" class="projects-grid" aria-label="Project list" aria-live="polite"></section>
+    </section>
+
+    <section id="github-repos" class="section repos-section">
+      <header class="section-header repos-header">
+        <div>
+          <h2>My GitHub Repos</h2>
+          <p>Live public repositories fetched from the GitHub API.</p>
+        </div>
+        <label class="language-filter-label" for="language-filter">
+          <span>Language:</span>
+          <select id="language-filter" class="language-select" disabled>
+            <option value="All">All Languages</option>
+          </select>
+        </label>
+      </header>
+
+      <p id="repos-status" class="repos-status" role="status" aria-live="polite">Loading...</p>
+      <section id="repos-container" class="projects-grid" aria-label="GitHub repositories list"></section>
     </section>
 
     <section id="contact" class="section contact-section">

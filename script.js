@@ -1,3 +1,7 @@
+const GITHUB_USERNAME = "karthik-garlapally";
+const GITHUB_REPOS_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`;
+const THEME_STORAGE_KEY = "portfolio-theme";
+
 const projects = [
   {
     title: "DevStudio Portfolio",
@@ -34,10 +38,56 @@ const filterButtons = document.querySelectorAll(".filter-btn");
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.getElementById("primary-nav-links");
 const navItems = document.querySelectorAll(".nav-links a");
+const themeToggle = document.getElementById("theme-toggle");
+const reposContainer = document.getElementById("repos-container");
+const reposStatus = document.getElementById("repos-status");
+const languageFilter = document.getElementById("language-filter");
+
+let allRepos = [];
+
+/**
+ * Apply dark or light theme to document body and sync toggle button UI.
+ */
+function applyTheme(theme) {
+  const isDark = theme === "dark";
+  document.body.classList.toggle("dark", isDark);
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+  }
+}
+
+/**
+ * Load saved theme preference from localStorage on page load.
+ */
+function loadSavedTheme() {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      applyTheme(savedTheme);
+    }
+  } catch {
+    applyTheme("light");
+  }
+}
+
+/**
+ * Toggle between dark and light themes and persist choice in localStorage.
+ */
+function toggleTheme() {
+  const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+  } catch {
+    // Ignore storage errors in restricted browsing contexts.
+  }
+}
 
 /**
  * Render an array of project objects into the projects container.
- * Clears existing cards first to avoid duplicates.
  */
 function renderProjects(projectList) {
   if (!projectsContainer) return;
@@ -91,7 +141,7 @@ function renderProjects(projectList) {
 }
 
 /**
- * Filter projects by category and render matching cards.
+ * Filter featured projects by category and render matching cards.
  */
 function filterProjects(category) {
   if (category === "All") {
@@ -117,6 +167,135 @@ function setActiveFilter(activeButton) {
 }
 
 /**
+ * Render GitHub repository cards into the repos container.
+ */
+function renderRepos(repoList) {
+  if (!reposContainer) return;
+
+  reposContainer.innerHTML = "";
+
+  if (repoList.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "empty-state";
+    emptyMessage.textContent = "No repositories match the selected language.";
+    reposContainer.appendChild(emptyMessage);
+    return;
+  }
+
+  repoList.forEach((repo) => {
+    const card = document.createElement("article");
+    card.className = "project-card";
+
+    const content = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = repo.name;
+
+    const description = document.createElement("p");
+    description.textContent = repo.description || "No description yet";
+
+    content.appendChild(title);
+    content.appendChild(description);
+
+    const meta = document.createElement("div");
+    meta.className = "repo-meta";
+
+    const language = document.createElement("span");
+    language.className = "tag-badge";
+    language.textContent = repo.language || "Other";
+
+    const stars = document.createElement("span");
+    stars.className = "repo-stars";
+    stars.textContent = `★ ${repo.stargazers_count}`;
+
+    meta.appendChild(language);
+    meta.appendChild(stars);
+
+    const link = document.createElement("a");
+    link.className = "project-link";
+    link.href = repo.html_url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "View Repo →";
+
+    card.appendChild(content);
+    card.appendChild(meta);
+    card.appendChild(link);
+    reposContainer.appendChild(card);
+  });
+}
+
+/**
+ * Populate the language filter dropdown from unique repo languages.
+ */
+function populateLanguageFilter(repos) {
+  if (!languageFilter) return;
+
+  const languages = Array.from(
+    new Set(repos.map((repo) => repo.language).filter(Boolean))
+  ).sort((a, b) => a.localeCompare(b));
+
+  languageFilter.innerHTML = "";
+  const allOption = document.createElement("option");
+  allOption.value = "All";
+  allOption.textContent = "All Languages";
+  languageFilter.appendChild(allOption);
+
+  languages.forEach((lang) => {
+    const option = document.createElement("option");
+    option.value = lang;
+    option.textContent = lang;
+    languageFilter.appendChild(option);
+  });
+
+  languageFilter.disabled = false;
+}
+
+/**
+ * Fetch public GitHub repositories with loading and error handling.
+ */
+async function loadRepos() {
+  if (reposStatus) {
+    reposStatus.textContent = "Loading...";
+    reposStatus.classList.remove("error");
+    reposStatus.hidden = false;
+  }
+
+  try {
+    const response = await fetch(GITHUB_REPOS_URL);
+    if (!response.ok) {
+      throw new Error(`GitHub API returned status ${response.status}`);
+    }
+
+    const data = await response.json();
+    allRepos = data.sort(
+      (a, b) =>
+        b.stargazers_count - a.stargazers_count ||
+        new Date(b.updated_at) - new Date(a.updated_at)
+    );
+
+    if (reposStatus) {
+      reposStatus.textContent = "";
+      reposStatus.hidden = true;
+    }
+
+    populateLanguageFilter(allRepos);
+    renderRepos(allRepos);
+  } catch (error) {
+    if (reposStatus) {
+      reposStatus.textContent =
+        "Unable to load GitHub repositories right now. Please try again later.";
+      reposStatus.classList.add("error");
+      reposStatus.hidden = false;
+    }
+    if (reposContainer) {
+      reposContainer.innerHTML = "";
+    }
+    console.error("Failed to fetch GitHub repos:", error);
+  }
+}
+
+/**
  * Toggle the mobile navigation menu open or closed.
  */
 function toggleMenu(forceClose = false) {
@@ -129,6 +308,21 @@ function toggleMenu(forceClose = false) {
 
 if (menuToggle) {
   menuToggle.addEventListener("click", () => toggleMenu());
+}
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", toggleTheme);
+}
+
+if (languageFilter) {
+  languageFilter.addEventListener("change", (event) => {
+    const selected = event.target.value;
+    if (selected === "All") {
+      renderRepos(allRepos);
+      return;
+    }
+    renderRepos(allRepos.filter((repo) => repo.language === selected));
+  });
 }
 
 navItems.forEach((link) => {
@@ -149,4 +343,6 @@ filterButtons.forEach((button) => {
   });
 });
 
+loadSavedTheme();
 renderProjects(projects);
+loadRepos();

@@ -13,6 +13,19 @@
   --radius-md: 12px;
 }
 
+body.dark {
+  --color-bg: #0b1120;
+  --color-surface: #111827;
+  --color-text: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-accent: #60a5fa;
+  --color-accent-dark: #3b82f6;
+  --color-accent-soft: #1e293b;
+  --color-border: #1f2937;
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 10px 24px rgba(0, 0, 0, 0.55);
+}
+
 *,
 *::before,
 *::after {
@@ -58,6 +71,26 @@ body {
   font-weight: 700;
   color: var(--color-text);
   text-decoration: none;
+  margin-right: auto;
+}
+
+.theme-toggle {
+  padding: 0.45rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-text);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
 }
 
 .menu-toggle {
@@ -341,6 +374,66 @@ main {
   color: var(--color-muted);
 }
 
+/* GitHub Repos Section */
+.repos-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.language-filter-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.language-select {
+  padding: 0.45rem 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.language-select:focus-visible {
+  border-color: var(--color-accent);
+  outline: none;
+}
+
+.repos-status {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+  font-weight: 500;
+}
+
+.repos-status.error {
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #ef4444;
+}
+
+.repo-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.repo-stars {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
 /* Contact Section */
 .contact-list {
   list-style: none;
@@ -432,6 +525,12 @@ main {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .repos-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
   }
 }
 
