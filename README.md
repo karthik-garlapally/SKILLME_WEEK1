@@ -1,23 +1,24 @@
-# Personal Portfolio — Week 1 (HTML & CSS)
+# Personal Portfolio — Week 2 (Responsive Layout & Dynamic Projects)
 
-A single-page personal portfolio built for Week 1 of the SkillMe Full Stack Web Development Internship.
+A responsive, interactive personal portfolio built for the SkillMe Full Stack Web Development Internship (Week 2).
 
 ## Features
-- **Semantic HTML5**: Structured with `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, and `<footer>`.
-- **Consistent Theme**: Uses `:root` CSS custom properties for colours, typography, shadows, and border radius.
-- **Flexbox Layout**: Responsive Flexbox navbar, About hero layout, and a 3-card Projects row.
-- **Smooth Navigation**: In-page anchor links (`#about`, `#projects`, `#contact`) with `scroll-behavior: smooth`.
-- **Card Hover Effect**: Subtle `translateY(-4px)` lift and shadow transition on project cards.
+- **Mobile-First Responsive Layout**: Adapts cleanly from `375px` mobile screens to tablet (`768px`) and desktop (`1024px+`) without horizontal overflow.
+- **Hamburger Mobile Navigation**: Accessible toggle button on mobile viewports that opens/closes the menu and auto-closes when selecting a section link or pressing `Escape`.
+- **Dynamic Project Cards**: Projects are stored in a JavaScript array (`projects`) and rendered dynamically via `renderProjects()`.
+- **Category Filtering**: Interactive filter buttons (`All`, `HTML/CSS`, `JavaScript`) powered by `filterProjects()` and `setActiveFilter()`.
+- **Semantic HTML5 & CSS Variables**: Preserves Week 1's clean semantic structure and `:root` design tokens.
 
 ## Project Structure
 ```text
 .
 ├── index.html
 ├── style.css
+├── script.js
 ├── images/
 │   └── profile.jpg
 └── README.md
 ```
 
 ## Viewing Locally
-Open `index.html` directly in any modern web browser.
+Open `index.html` directly in any modern browser (Chrome, Edge, or Firefox).

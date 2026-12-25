@@ -1,19 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Personal portfolio of Karthik Garlapally." />
+  <meta name="description" content="Personal portfolio of Karthik Garlapally, Full Stack Web Development Intern." />
   <title>Karthik Garlapally | Portfolio</title>
   <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
 </head>
-
 <body>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary Navigation">
       <a class="brand" href="#about">Karthik Garlapally</a>
-      <ul class="nav-links">
+      <button
+        type="button"
+        class="menu-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav-links"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+      <ul id="primary-nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -24,7 +34,12 @@
   <main>
     <section id="about" class="section about-section">
       <figure class="profile-figure">
-        <img src="images/profile.jpg" alt="Portrait photo of Karthik Garlapally" width="220" height="220" />
+        <img
+          src="images/profile.jpg"
+          alt="Portrait photo of Karthik Garlapally"
+          width="220"
+          height="220"
+        />
       </figure>
       <article class="about-content">
         <p class="eyebrow">Full Stack Web Developer</p>
@@ -39,25 +54,13 @@
         <p>Selected work I'm building and refining during my internship.</p>
       </header>
 
-      <section class="projects-row" aria-label="Project list">
-        <article class="project-card">
-          <h3>DevStudio Portfolio</h3>
-          <p>A semantic, responsive personal portfolio built from scratch with HTML5 and CSS3.</p>
-          <a class="project-link" href="#about">View Project &rarr;</a>
-        </article>
+      <div class="filter-controls" role="group" aria-label="Filter projects by technology">
+        <button type="button" class="filter-btn active" data-category="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-category="HTML/CSS" aria-pressed="false">HTML/CSS</button>
+        <button type="button" class="filter-btn" data-category="JavaScript" aria-pressed="false">JavaScript</button>
+      </div>
 
-        <article class="project-card">
-          <h3>TaskFlow Tracker</h3>
-          <p>A minimal weekly task and milestone board designed for tracking internship sprints.</p>
-          <a class="project-link" href="#">View Project &rarr;</a>
-        </article>
-
-        <article class="project-card">
-          <h3>GitHub Repo Explorer</h3>
-          <p>An upcoming dashboard to fetch live repository stats and showcase open-source work.</p>
-          <a class="project-link" href="#">View Project &rarr;</a>
-        </article>
-      </section>
+      <section id="projects-container" class="projects-grid" aria-label="Project list" aria-live="polite"></section>
     </section>
 
     <section id="contact" class="section contact-section">
@@ -73,21 +76,18 @@
         </li>
         <li>
           <strong>GitHub:</strong>
-          <a href="https://github.com/karthik-garlapally" target="_blank"
-            rel="noopener noreferrer">github.com/karthik-garlapally</a>
+          <a href="https://github.com/karthik-garlapally" target="_blank" rel="noopener noreferrer">github.com/karthik-garlapally</a>
         </li>
         <li>
           <strong>LinkedIn:</strong>
-          <a href="https://www.linkedin.com/in/karthik-garlapally-79a68831b" target="_blank"
-            rel="noopener noreferrer">linkedin.com/in/karthik-garlapally-79a68831b</a>
+          <a href="https://www.linkedin.com/in/karthik-garlapally-79a68831b" target="_blank" rel="noopener noreferrer">linkedin.com/in/karthik-garlapally-79a68831b</a>
         </li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Karthik Garlapally. Built with semantic HTML &amp; CSS.</p>
+    <p>&copy; 2026 Karthik Garlapally. Built with semantic HTML, CSS &amp; JavaScript.</p>
   </footer>
 </body>
-
 </html>
